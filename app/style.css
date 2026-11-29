@@ -14,11 +14,14 @@ a { color: var(--accent); }
 #nav a.on { border-bottom-color: var(--accent); font-weight: 700; }
 main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 30px; }
 h1 { font-size: 38px; line-height: 1.1; margin: 4px 0 8px; }
+h1 { overflow-wrap: anywhere; } .page-head.long h1 { font-size: 24px; line-height: 1.25; max-width: 100ch; margin-bottom: 4px; }
+.page-head.long .lede { margin-bottom: 14px; }
 h2 { font-size: 20px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
 .kicker { font: 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; }
 .lede { max-width: 70ch; color: var(--mute); margin: 0 0 18px; font-size: 17px; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); margin-bottom: 26px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); margin-bottom: 26px; }
 .tile { display: flex; flex-direction: column; padding: 12px 14px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: var(--paper); }
+.tile.wide { grid-column: span 2; }
 .tile:hover { background: var(--wash); }
 .tile-label { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
 .tile-value { font: 700 28px var(--mono); margin-top: 6px; font-variant-numeric: tabular-nums; }
@@ -55,6 +58,14 @@ th button { font: inherit; text-transform: inherit; letter-spacing: inherit; col
 th button:hover { color: var(--accent); }
 th[aria-sort="ascending"] button, th[aria-sort="descending"] button { color: var(--accent); }
 .panel { margin: 0 0 26px; }
+.census { border-top: 3px double var(--ink); padding-top: 12px; }
+.census-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
+.census-grid .panel, .census-grid table { margin-bottom: 12px; } .census-grid th, .census-grid td { padding-top: 4px; padding-bottom: 4px; }
+.regions-top { display: grid; grid-template-columns: 700px 1fr; gap: 0 32px; align-items: start; }
+.regions-top .controls { flex-direction: column; align-items: flex-start; margin-top: 22px; }
+@media (max-width: 900px) { .regions-top { grid-template-columns: 1fr; } .regions-top .controls { flex-direction: row; margin-top: 0; } }
+.chart.compact { max-width: 720px; }
+@media (max-width: 900px) { .census-grid { grid-template-columns: 1fr; } }
 .notes ul { margin: 0; padding-left: 20px; } .notes li { margin-bottom: 6px; max-width: 80ch; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 14px; font: 14px var(--mono); }
 .controls input, .controls select { font: 15px var(--mono); padding: 7px 9px; border: 1px solid var(--ink); background: #fff; color: var(--ink); border-radius: 0; }

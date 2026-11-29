@@ -1,4 +1,4 @@
-// A table whose column headers sort it, with an optional text filter. columns: [{key, label, num, pad, lang}]; rows: objects.
+// A table whose column headers sort it, with an optional text filter. columns: [{key, label, num, pad, lang, fmt}]; rows: objects.
 
 import { esc } from './ui.js';
 
@@ -17,7 +17,7 @@ export function mountTable(root, id, columns, rows, { filterInput, countEl, extr
     let list = rows.filter((r) => (!q || columns.some((c) => String(r[c.key]).toLowerCase().includes(q))) && (!extraFilter || extraFilter(r)));
     const col = columns.find((c) => c.key === sortKey);
     list = [...list].sort((a, b) => (col.num ? a[sortKey] - b[sortKey] : String(a[sortKey]).localeCompare(String(b[sortKey]))) * dir);
-    body.innerHTML = list.map((r) => `<tr>${columns.map((c) => `<${c.num ? 'td class="num"' : 'td'}${c.lang ? ` lang="${c.lang}"` : ''}>${esc(c.pad ? String(r[c.key]).padStart(2, '0') : r[c.key])}</td>`).join('')}</tr>`).join('');
+    body.innerHTML = list.map((r) => `<tr>${columns.map((c) => `<${c.num ? 'td class="num"' : 'td'}${c.lang ? ` lang="${c.lang}"` : ''}>${esc(c.fmt ? c.fmt(r[c.key]) : c.pad ? String(r[c.key]).padStart(2, '0') : r[c.key])}</td>`).join('')}</tr>`).join('');
     if (countEl) countEl.textContent = `${list.length} of ${rows.length} prefectures`;
     if (emptyEl) emptyEl.hidden = list.length > 0;
     table.querySelectorAll('th.sortable').forEach((th) => {

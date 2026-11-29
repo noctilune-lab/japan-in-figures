@@ -7,6 +7,7 @@ export const sources = {
   destatis: { name: 'Destatis country profile: Japan', short: 'Destatis', publisher: 'Statistisches Bundesamt (Germany)', years: '2024', use: 'Real GDP growth' },
   un: { name: 'UN World Population Prospects (projection), as cited in Demographics of Japan', short: 'UN projection', publisher: 'United Nations, Population Division', years: '2024', use: 'Median age' },
   ilo: { name: 'ILO modelled estimates (unemployment)', short: 'ILO estimate', publisher: 'International Labour Organization', years: '2024 (total), 2025 (youth 15–24)', use: 'Unemployment rate, youth unemployment' },
+  census: { name: 'Statistics Bureau of Japan, 2025 Census, Basic Complete Tabulation (published 2026-09-29)', short: 'Statistics Bureau, 2025 Census', publisher: 'Statistics Bureau of Japan', years: '2025 (1 October)', use: 'Census population, households, age shares, foreign residents, prefecture population, households and change 2020→2025' },
   undp: { name: 'Human Development Report', short: 'UNDP HDR', publisher: 'United Nations Development Programme', years: '2023', use: 'Human Development Index' },
 };
 
@@ -17,6 +18,13 @@ export const country = {
 // Headline indicators. value is display text; unit follows it; src is a key of `sources`.
 export const facts = {
   population: { label: 'Population', value: '123,975,371', unit: 'people', year: 2024, src: 'wdi' },
+  censusPop: { label: 'Population (2025 census)', value: '122,972,528', unit: 'people', year: 2025, src: 'census' },
+  censusChange: { label: 'Population change vs 2020', value: '−2.5', unit: '%', year: 2025, src: 'census' },
+  censusHouseholds: { label: 'Households', value: '57,324,619', unit: 'households (+2.7% vs 2020)', year: 2025, src: 'census' },
+  censusU15: { label: 'Aged under 15 (imputed)', value: '10.9', unit: '% of population', year: 2025, src: 'census' },
+  census1564: { label: 'Aged 15–64 (imputed)', value: '59.8', unit: '% of population', year: 2025, src: 'census' },
+  census65: { label: 'Aged 65 and over (imputed)', value: '29.4', unit: '% of population', year: 2025, src: 'census' },
+  censusForeign: { label: 'Foreign residents (imputed)', value: '3.84 million', unit: '3.1% of the total', year: 2025, src: 'census' },
   popGrowth: { label: 'Population growth', value: '−0.4', unit: '% a year', year: 2024, src: 'wdi' },
   popRank: { label: 'World rank by population', value: '12th', unit: '', year: 2024, src: 'wdi' },
   landArea: { label: 'Land area', value: '364,569', unit: 'km²', year: 2024, src: 'wdi' },

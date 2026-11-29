@@ -17,7 +17,7 @@ function render() {
   window.__shotReady = false;
   const key = location.hash.replace(/^#\/?/, '').split('?')[0];
   const view = routes[key];
-  document.title = `${view ? view.title : 'Not found'} · Japan in Figures`;
+  document.title = view && view.fullTitle ? view.fullTitle : `${view ? view.title : 'Not found'} · Japan in Figures`;
   app.innerHTML = view ? view.render() : '<h1>Page not found</h1><p><a href="#/">Back to the overview</a></p>';
   if (view && view.mount) view.mount(app);
   document.querySelectorAll('#nav a').forEach((a) => {

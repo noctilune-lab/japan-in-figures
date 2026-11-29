@@ -36,15 +36,15 @@ export function lineChart(points, { mode = 'level', year = null, unit = '' } = {
 }
 
 // Horizontal bars for {label, value}; `max` is the value at full width.
-export function hBars(items, { max, unit = '', decimals = 1, name = '' } = {}) {
-  const label = `${name ? name + ', ' : 'Bar chart, '}${unit}: ${items.map((it) => `${it.label} ${it.value.toFixed(decimals)}`).join('; ')}`;
-  const rowH = 38, L = 150, R = 70, H = items.length * rowH + 8;
+export function hBars(items, { max, unit = '', decimals = 1, name = '', fmt = (v) => v.toFixed(decimals), rowH = 38, R = 70 } = {}) {
+  const label = `${name ? name + ', ' : 'Bar chart, '}${unit}: ${items.map((it) => `${it.label} ${fmt(it.value)}`).join('; ')}`;
+  const L = 150, H = items.length * rowH + 8;
   const inner = W - L - R;
   const rows = items.map((it, i) => {
     const w = (it.value / max) * inner, y0 = 4 + i * rowH;
-    return `<text class="barlabel" x="${L - 10}" y="${y0 + 20}" text-anchor="end">${it.label}${it.derived ? ' †' : ''}</text>` +
-      `<rect class="bar${it.derived ? ' derived' : ''}" x="${L}" y="${y0 + 5}" width="${w.toFixed(1)}" height="22"/>` +
-      `<text class="barvalue" x="${L + w + 8}" y="${y0 + 21}">${it.value.toFixed(decimals)}</text>`;
+    return `<text class="barlabel" x="${L - 10}" y="${y0 + rowH / 2 + 1}" text-anchor="end">${it.label}${it.derived ? ' †' : ''}</text>` +
+      `<rect class="bar${it.derived ? ' derived' : ''}" x="${L}" y="${y0 + 3}" width="${w.toFixed(1)}" height="${rowH - 8}"/>` +
+      `<text class="barvalue" x="${L + w + 8}" y="${y0 + rowH / 2 + 1}">${fmt(it.value)}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" focusable="false" aria-label="${label}"><title>${label}</title>${rows}</svg>`;
 }

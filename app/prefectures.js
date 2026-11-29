@@ -1,8 +1,59 @@
-// The 47 prefectures: JIS code (01 north to 47 south), name, Japanese name, prefectural capital and the usual eight
-// regional groupings. Names and capitals only; no population or area figures are shown because none are in the
-// verified fact set.
+// The 47 prefectures: JIS code (01 north to 47 south), name, Japanese name, prefectural capital, the usual eight
+// regional groupings, and the 2025 Census figures (Statistics Bureau, Basic Complete Tabulation, published 2026-09-29).
 
 export const regionNames = ['Hokkaido', 'Tohoku', 'Kanto', 'Chubu', 'Kinki', 'Chugoku', 'Shikoku', 'Kyushu & Okinawa'];
+
+// Per prefecture: [population 2020 (re-tabulated to 2025 boundaries), population 2025, change 2020→2025 in %,
+// households 2025, rank by 2025 population]. Population and households are at 2025-10-01.
+const census = {
+  Hokkaido: [5224614, 4980272, -4.7, 2472790, 9],
+  Aomori: [1237984, 1139461, -8.0, 498905, 31],
+  Iwate: [1210534, 1124652, -7.1, 487352, 32],
+  Miyagi: [2301996, 2225414, -3.3, 1008764, 14],
+  Akita: [959502, 881470, -8.1, 378666, 39],
+  Yamagata: [1068027, 992297, -7.1, 399066, 36],
+  Fukushima: [1833152, 1710242, -6.7, 735508, 21],
+  Ibaraki: [2867009, 2789856, -2.7, 1229252, 11],
+  Tochigi: [1933146, 1863329, -3.6, 819614, 19],
+  Gunma: [1939110, 1865934, -3.8, 821856, 18],
+  Saitama: [7344765, 7287325, -0.8, 3304111, 5],
+  Chiba: [6284480, 6257225, -0.4, 2888950, 6],
+  Tokyo: [14047598, 14236627, 1.3, 7588310, 1],
+  Kanagawa: [9237333, 9193922, -0.5, 4359947, 2],
+  Niigata: [2201272, 2067144, -6.1, 866748, 15],
+  Toyama: [1034814, 982147, -5.1, 409662, 37],
+  Ishikawa: [1132526, 1086596, -4.1, 478464, 33],
+  Fukui: [766863, 728588, -5.0, 295766, 43],
+  Yamanashi: [809974, 779276, -3.8, 347251, 42],
+  Nagano: [2048011, 1953866, -4.6, 846050, 16],
+  Gifu: [1978742, 1889576, -4.5, 795922, 17],
+  Shizuoka: [3633202, 3465667, -4.6, 1508510, 10],
+  Aichi: [7542415, 7448043, -1.3, 3369741, 4],
+  Mie: [1770254, 1693225, -4.4, 752220, 22],
+  Shiga: [1413610, 1392008, -1.5, 593649, 26],
+  Kyoto: [2578087, 2500173, -3.0, 1224671, 13],
+  Osaka: [8837685, 8759312, -0.9, 4320461, 3],
+  Hyogo: [5465002, 5317792, -2.7, 2466773, 7],
+  Nara: [1324473, 1268181, -4.3, 545814, 27],
+  Wakayama: [922584, 863757, -6.4, 389965, 40],
+  Tottori: [553407, 523073, -5.5, 220800, 47],
+  Shimane: [671126, 628887, -6.3, 267173, 46],
+  Okayama: [1888432, 1807160, -4.3, 809770, 20],
+  Hiroshima: [2799702, 2682786, -4.2, 1247713, 12],
+  Yamaguchi: [1342059, 1262770, -5.9, 588551, 28],
+  Tokushima: [719559, 674790, -6.2, 304726, 44],
+  Kagawa: [950244, 906828, -4.6, 411088, 38],
+  Ehime: [1334841, 1259907, -5.6, 594867, 29],
+  Kochi: [691527, 642836, -7.0, 307401, 45],
+  Fukuoka: [5135214, 5077785, -1.1, 2412177, 8],
+  Saga: [811442, 780675, -3.8, 320410, 41],
+  Nagasaki: [1312317, 1232040, -6.1, 554647, 30],
+  Kumamoto: [1738301, 1677302, -3.5, 737218, 23],
+  Oita: [1123852, 1076353, -4.2, 495329, 34],
+  Miyazaki: [1069576, 1017628, -4.9, 469304, 35],
+  Kagoshima: [1588256, 1511783, -4.8, 723342, 24],
+  Okinawa: [1467480, 1466548, -0.1, 655345, 25],
+};
 
 export const prefectures = [
   [1, 'Hokkaido', '北海道', 'Sapporo', 'Hokkaido'],
@@ -52,4 +103,7 @@ export const prefectures = [
   [45, 'Miyazaki', '宮崎県', 'Miyazaki', 'Kyushu & Okinawa'],
   [46, 'Kagoshima', '鹿児島県', 'Kagoshima', 'Kyushu & Okinawa'],
   [47, 'Okinawa', '沖縄県', 'Naha', 'Kyushu & Okinawa'],
-].map(([code, name, kanji, capital, region]) => ({ code, name, kanji, capital, region }));
+].map(([code, name, kanji, capital, region]) => {
+  const [pop2020, pop, change, households, rank] = census[name];
+  return { code, name, kanji, capital, region, rank, pop, households, change, pop2020 };
+});

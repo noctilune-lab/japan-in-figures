@@ -18,7 +18,9 @@ export const population = {
   render() {
     const years = pts.map((p) => `<option value="${p.year}"${p.year === 2024 ? ' selected' : ''}>${p.year}</option>`).join('');
     return `${pageHead('Section 1', 'Population', 'How many people live in Japan, how old they are, and how fast the numbers are changing.')}
-${factTable(['population', 'popGrowth', 'popRank', 'landArea', 'density', 'urban', 'medianAge'], 'Population and settlement')}
+<div class="census-grid"><section class="panel census" aria-label="2025 Census"><h2>2025 Census (Statistics Bureau)</h2>
+${factTable(['censusPop', 'censusChange', 'censusHouseholds', 'censusU15', 'census1564', 'census65', 'censusForeign'], 'Statistics Bureau, 2025 Census (published 2026-09-29), figures at 2025-10-01', true)}
+<p class="small">Source and year of every figure in this block: Statistics Bureau, 2025 Census, 2025. "Imputed" marks the census's imputed values (people whose age or nationality was not stated are allocated). Tokyo was the only prefecture whose population grew between 2020 and 2025 (+1.3%); see <a href="#/regions">Regions</a>. The World Bank WDI figures below are a separate source, year 2024, and are not merged with the census.</p></section>
 <section class="panel"><h2>Population series, 2000–2024</h2>
 <div class="controls">
   <label>Year <select id="pop-year">${years}</select></label>
@@ -26,7 +28,9 @@ ${factTable(['population', 'popGrowth', 'popRank', 'landArea', 'density', 'urban
 </div>
 <p id="pop-readout" class="readout" aria-live="polite"></p>
 <div id="pop-chart-host"></div>
-</section>
+</section></div>
+<h2>World Bank WDI indicators, 2024</h2>
+${factTable(['population', 'popGrowth', 'popRank', 'landArea', 'density', 'urban', 'medianAge'], 'Population and settlement')}
 <section class="panel"><h2>Age structure, 2024</h2>
 ${figure('chart-age', 'Share of population by age group (%)', stackedBar(ageStructure, { name: 'Age structure, percent of population, 2024' }), 'Unit: % of population. Year: 2024. Source: World Bank WDI. † Derived as the remainder: 100 − 11.4 − 29.8. In 2025 the 65+ share is 30.0% (WDI).')}
 ${factTable(['age0', 'age65', 'age65b', 'medianAge'], 'Age indicators')}</section>
